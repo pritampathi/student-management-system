@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth_views.dart';
+import '../features/assignment_view.dart';
 import '../features/dashboard_view.dart';
 import '../features/homework_view.dart';
 import '../features/module_view.dart';
@@ -208,14 +209,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/module/:slug',
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
-          return slug == 'homework' ? const HomeworkScreen() : ModuleScreen(slug: slug);
+          if (slug == 'homework') return const HomeworkScreen();
+          if (slug == 'assignment') return const AssignmentScreen();
+          return ModuleScreen(slug: slug);
         },
       ),
       GoRoute(
         path: '/module/:slug/create',
         builder: (context, state) {
           final slug = state.pathParameters['slug']!;
-          return slug == 'homework' ? const HomeworkCreateScreen() : CreateFlowScreen(slug: slug);
+          if (slug == 'homework') return const HomeworkCreateScreen();
+          if (slug == 'assignment') return const AssignmentCreateScreen();
+          return CreateFlowScreen(slug: slug);
         },
       ),
     ],
