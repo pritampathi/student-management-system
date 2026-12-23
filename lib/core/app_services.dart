@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/auth_views.dart';
 import '../features/dashboard_view.dart';
+import '../features/homework_view.dart';
 import '../features/module_view.dart';
 
 class AppConfig {
@@ -205,11 +206,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/dashboard', builder: (context, state) => const DashboardScreen()),
       GoRoute(
         path: '/module/:slug',
-        builder: (context, state) => ModuleScreen(slug: state.pathParameters['slug']!),
+        builder: (context, state) {
+          final slug = state.pathParameters['slug']!;
+          return slug == 'homework' ? const HomeworkScreen() : ModuleScreen(slug: slug);
+        },
       ),
       GoRoute(
         path: '/module/:slug/create',
-        builder: (context, state) => CreateFlowScreen(slug: state.pathParameters['slug']!),
+        builder: (context, state) {
+          final slug = state.pathParameters['slug']!;
+          return slug == 'homework' ? const HomeworkCreateScreen() : CreateFlowScreen(slug: slug);
+        },
       ),
     ],
   );

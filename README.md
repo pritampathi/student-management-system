@@ -22,6 +22,8 @@ Use `--dart-define=USE_SAMPLE_DATA=true` to enable local demo data for screens t
 - Teacher login: `POST /api/teacher/login` with `email` (the server field used for the teacher mobile number), `password`, `device_id`, and `device_name`
 - Authenticated session: Sanctum bearer token
 - Teacher profile and school: `GET /api/teacher/myinfo`, `GET /api/teacher/school/details`
+- Homework: `GET /api/teacher/homeworks`, `POST /api/teacher/homework/add`
+- Homework class and subject choices: `GET /api/teacher/assignment/standardLinklist`, then `GET /api/teacher/assignment/subjectlist/{standardLink_id}`
 
 Other known teacher paths are centralized in `lib/core/app_services.dart`. Timetable is currently a premium screen in the installed app; exam and video-room routes need endpoint confirmation before they can be connected to this Laravel server.
 ## Build
